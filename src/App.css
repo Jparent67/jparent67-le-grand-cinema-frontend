@@ -1,0 +1,289 @@
+
+/* NAVIGATION */
+
+.navbar {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111111;
+  border-bottom: 1px solid #292929;
+}
+
+.brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #d6a84b;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 36px;
+}
+
+.navbar nav a {
+  color: #c5c5c5;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.navbar nav a:hover {
+  color: #d6a84b;
+}
+
+.login-button {
+  padding: 11px 22px;
+  border: 1px solid #d6a84b;
+  border-radius: 5px;
+  color: #d6a84b;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.login-button:hover {
+  background: #d6a84b;
+  color: #111111;
+}
+
+/* BANNIÈRE D'ACCUEIL */
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 16, 16, 0.98) 5%,
+      rgba(16, 16, 16, 0.82) 45%,
+      rgba(16, 16, 16, 0.25) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(16, 16, 16, 0.35),
+      rgba(16, 16, 16, 0.15)
+    ),
+    url('/images/cinema-hero.jpg') center center / cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-subtitle,
+.section-subtitle {
+  color: #d6a84b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.1;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #d6a84b;
+}
+
+.hero-description {
+  max-width: 520px;
+  color: #bdbdbd;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 15px 28px;
+  background: #d6a84b;
+  color: #111111;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero-button:hover {
+  background: #edc66f;
+  transform: translateY(-2px);
+}
+
+/* CATALOGUE */
+
+.catalogue {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 75px 7%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  font-family: 'Outfit', sans-serif;
+  color: #ffffff;
+  font-size: 36px;
+  margin: 8px 0 0;
+}
+
+.film-count {
+  color: #999999;
+  font-size: 13px;
+  padding-bottom: 8px;
+}
+
+.films-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+/* CARTES DE FILMS */
+
+.film-card {
+  overflow: hidden;
+  background: #1c1c1c;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.film-card:hover {
+  transform: translateY(-7px);
+  border-color: #d6a84b;
+}
+
+.film-poster {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  background: #292929;
+}
+
+.film-info {
+  padding: 22px;
+}
+
+.film-genre {
+  display: inline-block;
+  color: #d6a84b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.film-info h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.film-info p {
+  color: #aaaaaa;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.film-duration {
+  padding-top: 14px;
+  border-top: 1px solid #333333;
+  color: #d6a84b;
+  font-size: 13px;
+}
+
+/* PIED DE PAGE */
+
+.footer {
+  padding: 45px 7%;
+  text-align: center;
+  background: #0b0b0b;
+  border-top: 1px solid #292929;
+}
+
+.footer .brand {
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.footer p {
+  color: #888888;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* MESSAGES DE STATUT */
+
+.status-message {
+  padding: 40px;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .navbar {
+    height: auto;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .hero {
+    min-height: 450px;
+    padding: 55px 7%;
+    background-position: center;
+  }
+
+  .catalogue {
+    padding: 50px 6%;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .film-poster {
+    height: 400px;
+  }
+}
