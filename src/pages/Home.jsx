@@ -1,11 +1,13 @@
 
 import { useEffect, useState } from 'react'
 import { getFilms } from '../services/filmService'
+import FilmDetails from './FilmDetails'
 
 function Home() {
   const [films, setFilms] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [selectedFilm, setSelectedFilm] = useState(null)
 
   useEffect(() => {
     async function loadFilms() {
@@ -28,6 +30,36 @@ function Home() {
 
   if (error) {
     return <p className="status-message">Erreur : {error}</p>
+  }
+
+  // Affichage de la fiche détaillée du film sélectionné
+  if (selectedFilm) {
+    return (
+      <>
+        <header className="navbar">
+          <a
+            href="#accueil"
+            className="brand"
+            onClick={(event) => {
+              event.preventDefault()
+              setSelectedFilm(null)
+            }}
+          >
+            LE GRAND <span>CINÉMA</span>
+          </a>
+        </header>
+
+        <FilmDetails
+          film={selectedFilm}
+          onBack={() => setSelectedFilm(null)}
+        />
+
+        <footer className="footer">
+          <p>Le plaisir du cinéma, tout simplement.</p>
+          <p>© 2026 Le Grand Cinéma — Tous droits réservés.</p>
+        </footer>
+      </>
+    )
   }
 
   return (
@@ -85,7 +117,20 @@ function Home() {
 
           <div className="films-list">
             {films.map((film) => (
-              <article className="film-card" key={film.id}>
+              <article
+                className="film-card"
+                key={film.id}
+                onClick={() => setSelectedFilm(film)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setSelectedFilm(film)
+                  }
+                }}
+                aria-label={`Consulter les détails du film ${film.title}`}
+              >
                 <img
                   src={film.poster}
                   alt={`Affiche du film ${film.title}`}
@@ -94,12 +139,18 @@ function Home() {
 
                 <div className="film-info">
                   <span className="film-genre">{film.genre}</span>
+
                   <h3>{film.title}</h3>
+
                   <p>{film.synopsis}</p>
 
                   <div className="film-duration">
                     Durée : {film.duration} minutes
                   </div>
+
+                  <span className="film-details-link">
+                    Découvrir le film →
+                  </span>
                 </div>
               </article>
             ))}
@@ -110,7 +161,9 @@ function Home() {
           <a href="#accueil" className="brand">
             LE GRAND <span>CINÉMA</span>
           </a>
+
           <p>Le plaisir du cinéma, tout simplement.</p>
+
           <p>© 2026 Le Grand Cinéma — Tous droits réservés.</p>
         </footer>
       </main>

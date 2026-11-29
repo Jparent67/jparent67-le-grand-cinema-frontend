@@ -1,5 +1,7 @@
 
-/* NAVIGATION */
+/* ========================================
+   NAVIGATION
+======================================== */
 
 .navbar {
   height: 82px;
@@ -55,7 +57,10 @@
   color: #111111;
 }
 
-/* BANNIÈRE D'ACCUEIL */
+
+/* ========================================
+   BANNIÈRE D'ACCUEIL
+======================================== */
 
 .hero {
   min-height: 620px;
@@ -120,18 +125,28 @@
   padding: 15px 28px;
   background: #d6a84b;
   color: #111111;
+  border: none;
   border-radius: 5px;
   text-decoration: none;
   font-weight: 700;
+  cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
 
-.hero-button:hover {
+.hero-button:hover:not(:disabled) {
   background: #edc66f;
   transform: translateY(-2px);
 }
 
-/* CATALOGUE */
+.hero-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   CATALOGUE
+======================================== */
 
 .catalogue {
   max-width: 1400px;
@@ -165,7 +180,10 @@
   gap: 28px;
 }
 
-/* CARTES DE FILMS */
+
+/* ========================================
+   CARTES DE FILMS
+======================================== */
 
 .film-card {
   overflow: hidden;
@@ -173,11 +191,17 @@
   border: 1px solid #303030;
   border-radius: 10px;
   transition: transform 0.25s, border-color 0.25s;
+  cursor: pointer;
 }
 
 .film-card:hover {
   transform: translateY(-7px);
   border-color: #d6a84b;
+}
+
+.film-card:focus-visible {
+  outline: 2px solid #d6a84b;
+  outline-offset: 4px;
 }
 
 .film-poster {
@@ -222,7 +246,140 @@
   font-size: 13px;
 }
 
-/* PIED DE PAGE */
+.film-details-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #d6a84b;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.film-card:hover .film-details-link {
+  color: #edc66f;
+}
+
+
+/* ========================================
+   FICHE DÉTAILLÉE D'UN FILM
+======================================== */
+
+.film-details {
+  min-height: 650px;
+  padding: 55px 8% 85px;
+  background:
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(214, 168, 75, 0.09),
+      transparent 45%
+    ),
+    #101010;
+}
+
+/* Bouton retour */
+
+.back-button {
+  display: inline-block;
+  margin-bottom: 45px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid #444444;
+  border-radius: 5px;
+  color: #d6a84b;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.back-button:hover {
+  background: #252016;
+  border-color: #d6a84b;
+  transform: translateX(-4px);
+}
+
+.back-button:focus-visible {
+  outline: 2px solid #d6a84b;
+  outline-offset: 4px;
+}
+
+/* Organisation de la fiche */
+
+.film-details-content {
+  display: grid;
+  grid-template-columns: minmax(250px, 410px) 1fr;
+  align-items: center;
+  gap: 70px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Affiche du film */
+
+.film-details-poster {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #383838;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+}
+
+/* Informations du film */
+
+.film-details-info {
+  max-width: 650px;
+}
+
+.film-details-info h1 {
+  margin: 22px 0 30px;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.film-details-synopsis {
+  color: #bdbdbd;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 40px;
+}
+
+/* Informations techniques */
+
+.film-details-metadata {
+  padding: 22px 0;
+  margin-bottom: 30px;
+  border-top: 1px solid #333333;
+  border-bottom: 1px solid #333333;
+}
+
+.film-details-metadata p {
+  color: #cccccc;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.film-details-metadata strong {
+  color: #d6a84b;
+}
+
+/* Bouton de consultation des séances */
+
+.film-details-info .hero-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ========================================
+   PIED DE PAGE
+======================================== */
 
 .footer {
   padding: 45px 7%;
@@ -242,7 +399,10 @@
   margin-bottom: 8px;
 }
 
-/* MESSAGES DE STATUT */
+
+/* ========================================
+   MESSAGES DE STATUT
+======================================== */
 
 .status-message {
   padding: 40px;
@@ -250,7 +410,27 @@
   text-align: center;
 }
 
-/* RESPONSIVE */
+
+/* ========================================
+   RESPONSIVE - TABLETTES
+======================================== */
+
+@media (max-width: 900px) {
+  .film-details-content {
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: 40px;
+  }
+
+  .film-details {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE - MOBILES
+======================================== */
 
 @media (max-width: 700px) {
   .navbar {
@@ -285,5 +465,36 @@
 
   .film-poster {
     height: 400px;
+  }
+
+  .film-details {
+    padding: 35px 7% 60px;
+  }
+
+  .film-details-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .film-details-poster {
+    width: min(100%, 340px);
+    max-height: 480px;
+    margin: 0 auto;
+  }
+
+  .film-details-info {
+    max-width: 100%;
+  }
+
+  .film-details-info h1 {
+    font-size: 36px;
+  }
+
+  .film-details-synopsis {
+    font-size: 15px;
+  }
+
+  .back-button {
+    margin-bottom: 30px;
   }
 }
