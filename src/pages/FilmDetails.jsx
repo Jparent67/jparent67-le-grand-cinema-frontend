@@ -120,6 +120,19 @@ function FilmDetails({ film, onBack }) {
                     </div>
 
                     <span>{seance.room}</span>
+
+                    <div className="seance-availability">
+                      {seance.available > 0 ? (
+                        <p>
+                          <strong>{seance.available}</strong>
+                          {' '}places disponibles sur {seance.capacity}
+                        </p>
+                      ) : (
+                        <p className="seance-full">
+                          Séance complète
+                        </p>
+                      )}
+                    </div>
                   </article>
                 ))}
               </div>
