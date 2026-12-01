@@ -1,3 +1,4 @@
+
 /* ========================================
    NAVIGATION
 ======================================== */
@@ -367,8 +368,6 @@
   color: #d6a84b;
 }
 
-/* Bouton de consultation des séances */
-
 .film-details-info .hero-button:disabled {
   opacity: 0.65;
   cursor: not-allowed;
@@ -405,6 +404,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
   padding: 20px;
   background: linear-gradient(145deg, #242424, #191919);
   border: 1px solid #383838;
@@ -423,7 +423,7 @@
 
 /* Date */
 
-.seance-card strong {
+.seance-card > div:first-child > strong {
   display: block;
   color: #d6a84b;
   font-size: 12px;
@@ -434,7 +434,7 @@
 
 /* Horaire */
 
-.seance-card p {
+.seance-card > div:first-child p {
   color: #ffffff;
   font-family: 'Outfit', sans-serif;
   font-size: 27px;
@@ -444,12 +444,38 @@
 
 /* Salle */
 
-.seance-card span {
+.seance-card > span {
   display: block;
   padding-top: 12px;
   border-top: 1px solid #383838;
   color: #aaaaaa;
   font-size: 13px;
+}
+
+/* Disponibilités */
+
+.seance-availability {
+  padding-top: 12px;
+  border-top: 1px solid #383838;
+}
+
+.seance-availability p {
+  color: #bdbdbd;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.seance-availability strong {
+  display: inline;
+  color: #d6a84b;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.seance-availability .seance-full {
+  color: #e07878;
+  font-weight: 700;
 }
 
 
@@ -583,8 +609,12 @@
     padding: 15px;
   }
 
-  .seance-card p {
+  .seance-card > div:first-child p {
     font-size: 23px;
+  }
+
+  .seance-availability strong {
+    font-size: 19px;
   }
 }
 
